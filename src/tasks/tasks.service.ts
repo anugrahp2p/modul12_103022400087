@@ -3,6 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { QueryTasksDto } from './dto/query-tasks.dto';
 
+
 @Injectable()
 export class TasksService {
   constructor(private readonly prisma: PrismaService) {}
@@ -13,6 +14,8 @@ export class TasksService {
     return this.prisma.task.findMany();
   }
 
+ 
+
   async findOne(id: string) {
     const task = await this.prisma.task.findUnique({ where: { id } });
     if (!task) {
@@ -20,6 +23,8 @@ export class TasksService {
     }
     return task;
   }
+
+  
 
   async create(dto: CreateTaskDto) {
     return this.prisma.task.create({ data: { title: dto.title } });
